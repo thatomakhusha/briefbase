@@ -1,0 +1,137 @@
+:root {
+  /* Font Sizes */
+
+  --text-display: 4rem;
+--text-h1: 3rem;
+--text-h2: 2.25rem;
+--text-h3: 1.75rem;
+
+  --text-lg: 1rem;
+  --text-base: 1rem;
+  --text-sm: .875rem;
+  --text-xs: .75rem;
+}
+
+/* ===============================
+   HTML
+================================ */
+
+html {
+
+  font-size:16px;
+
+}
+
+/* ===============================
+   BODY
+================================ */
+
+body {
+
+  font-family: var(--font-body);
+
+}
+
+/* ===============================
+   HEADINGS
+================================ */
+
+h1 {
+
+  font-family: var(--font-heading);
+
+  font-size: var(--text-display);
+
+  font-weight:700;
+
+  line-height:1.1;
+
+}
+
+h2 {
+
+  font-family: var(--font-heading);
+
+  font-size:var(--text-h1);
+
+  font-weight:700;
+
+  line-height:1.15;
+
+}
+
+h3 {
+
+  font-family: var(--font-heading);
+
+  font-size:var(--text-h2);
+
+  font-weight:700;
+
+}
+
+h4 {
+
+  font-family: var(--font-heading);
+
+  font-size:var(--text-h3);
+
+  font-weight:600;
+
+}
+
+/* ===============================
+   PARAGRAPHS
+================================ */
+
+.text-body {
+  font-size: var(--text-lg);
+  line-height: 1.8;
+  color: #6b7280;
+}
+.section-heading {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #6b001b;
+    font-weight: 600;
+}
+.section-text{
+    font-size: var(--text-h3);
+    font-family: var(--font-heading);
+    color: #111111;
+    font-weight: bold;
+}
+/* ===============================
+   BUTTONS
+================================ */
+
+button {
+
+  font-family:var(--font-body);
+
+  font-weight:600;
+
+}
+
+/* ===============================
+   INPUTS
+================================ */
+
+input,
+textarea {
+
+  font-family:var(--font-body);
+
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
