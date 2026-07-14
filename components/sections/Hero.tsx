@@ -57,7 +57,7 @@ const Hero = () => {
                     </div>
                     <div className="w-px h-12 bg-white"></div>
                     <div>
-                        <p className="font-heading text-white text-center text-3xl">12</p>
+                        <p className="font-heading text-white text-center text-3xl">12+</p>
                         <p className="text-white text-center">Law Subjects</p>
                     </div>
                 </div>

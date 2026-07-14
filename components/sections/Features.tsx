@@ -49,7 +49,7 @@ const Features = () => {
   ];
 
   return (
-    <section className="py-28 bg-white">
+    <section className="py-13 bg-white">
       <Container>
         <div className="text-center max-w-3xl mx-auto mb-16">
           <p className="section-heading">Platform Features</p>
