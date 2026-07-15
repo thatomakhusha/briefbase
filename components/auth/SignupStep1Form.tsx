@@ -1,8 +1,13 @@
+"use client"
+
+import { useState } from "react";
 import SignupProgress from "./SignupProgress";
 import Link from "next/link";
 import { Mail, User, Scale, ArrowRight } from "lucide-react";
 
 const LoginForm = () => {
+    const [fullName, setFullName] = useState("");
+    const [email, setEmail] = useState("");
     return ( 
         <section className="flex items-center justify-center bg-white px-8 py-12">
             <div className="w-full max-w-md">
@@ -40,6 +45,8 @@ const LoginForm = () => {
 
                             <input 
                                 type="text"
+                                value={fullName}
+                                onChange={(e) => setFullName(e.target.value)}
                                 className="flex-1 px-3 text-[0.9rem] outline-none bg-transparent"
                                 placeholder="Thato Makhusha"
                             />
@@ -56,6 +63,8 @@ const LoginForm = () => {
 
                             <input 
                                 type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
                                 className="flex-1 px-3 text-[0.9rem] outline-none bg-transparent"
                                 placeholder="thato.makhusha@gmail.com"
                             />

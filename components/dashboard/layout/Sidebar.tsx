@@ -54,8 +54,9 @@ const sidebarLinks: SidebarLink[] = [
         title: "Settings",
     },
 ];
-const pathname = usePathname();
+
 const Sidebar = () => {
+    const pathname = usePathname();
     return (
         <aside className="w-60 h-screen border-r border-border flex flex-col bg-white">
             <div className="px-6 border-b border-border pt-3">
