@@ -1,13 +1,13 @@
 "use client"
 
 import { useState } from "react";
+import { useSignup } from "@/context/SignupContext";
 import SignupProgress from "./SignupProgress";
 import Link from "next/link";
 import { Mail, User, Scale, ArrowRight } from "lucide-react";
 
-const LoginForm = () => {
-    const [fullName, setFullName] = useState("");
-    const [email, setEmail] = useState("");
+const SignupStep1Form = () => {
+    const { fullName, setFullName, email, setEmail } = useSignup();
     return ( 
         <section className="flex items-center justify-center bg-white px-8 py-12">
             <div className="w-full max-w-md">
@@ -94,4 +94,4 @@ const LoginForm = () => {
      );
 }
  
-export default LoginForm;
+export default SignupStep1Form;

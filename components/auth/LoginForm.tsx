@@ -1,7 +1,54 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Mail, Lock, Eye, Scale } from "lucide-react";
+import { signIn, getProfile } from "@/actions/auth";
+
+import { Mail, Lock, Eye, EyeOff, Scale } from "lucide-react";
 
 const LoginForm = () => {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+    const router = useRouter();
+
+    const handleSignIn = async () => {
+        const result = await signIn(email, password);
+
+        if (result.error) {
+            console.error(result.error);
+            return;
+        }
+
+        const user = result.data.user;
+
+        if (!user) {
+            console.error("User was not found.");
+            return;
+        }
+
+        const { data: profile, error: profileError } = await getProfile(user.id);
+
+        if (profileError) {
+            console.error(profileError);
+            return;
+        }
+
+        console.log("Signed in successfully:", user);
+        console.log("User profile:", profile);
+        console.log("User role:", profile.role);
+        if (profile.role === "student") {
+            router.push("/dashboard");
+        } else if (profile.role === "admin") {
+            router.push("/admin");
+        } else if (profile.role === "attorney") {
+            router.push("/attorney");
+        } else if (profile.role === "developer") {
+            router.push("/developer");
+        }
+    };
+
     return ( 
         <section className="flex items-center justify-center bg-white px-8 py-12">
             <div className="w-full max-w-md">
@@ -40,6 +87,8 @@ const LoginForm = () => {
                                 type="email"
                                 className="flex-1 px-3 text-[0.9rem] outline-none bg-transparent"
                                 placeholder="you@gmail.ac.za"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
                             />
                         </div>
                     </div>
@@ -53,12 +102,23 @@ const LoginForm = () => {
                         <Lock size={15} className="text-text-secondary" />
 
                         <input
-                            type="password"
+                            type={showPassword ? "text" : "password"}
                             className="flex-1 px-3 text-[0.9rem] outline-none bg-transparent"
                             placeholder="Enter your password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
                         />
 
-                        <Eye size={18} className="text-text-secondary" />
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                        >
+                            {showPassword ? (
+                                <EyeOff size={18} className="text-text-secondary" />
+                            ) : (
+                                <Eye size={18} className="text-text-secondary" />
+                            )}
+                        </button>
                     </div>
                 </div>
 
@@ -80,7 +140,10 @@ const LoginForm = () => {
                     </Link>
                 </div>
 
-                <button className="w-full h-14 rounded-full bg-primary text-white font-semibold hover:opacity-90 transition">
+                <button 
+                    onClick={handleSignIn}
+                    className="w-full h-14 rounded-full bg-primary text-white font-semibold hover:opacity-90 transition"
+                >
                     Sign In
                 </button>
 

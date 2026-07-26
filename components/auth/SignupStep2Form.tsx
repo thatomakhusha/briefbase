@@ -1,7 +1,12 @@
 "use client"
 
 import { useState } from "react";
+
+import { useSignup } from "@/context/SignupContext";
+import { signUp } from "@/actions/auth";
+
 import SignupProgress from "./SignupProgress";
+
 import { institutions } from "@/data/institutions";
 import Link from "next/link";
 import {
@@ -15,10 +20,19 @@ import {
 } from "lucide-react";
 
 const SignupStep2Form = () => {
-    const [university, setUniversity] = useState("");
-    const [password, setPassword] = useState("");
+    const {
+        fullName,
+        email,
+        university,
+        setUniversity,
+        password,
+        setPassword,
+        acceptedTerms,
+        setAcceptedTerms,
+        acceptedPrivacyPolicy,
+        setAcceptedPrivacyPolicy,
+    } = useSignup();
     const [confirmPassword, setConfirmPassword] = useState("");
-    const [acceptedTerms, setAcceptedTerms] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -29,7 +43,31 @@ const SignupStep2Form = () => {
     const canCreateAccount =
         university !== "" &&
         passwordsMatch &&
-        acceptedTerms;
+        acceptedTerms &&
+        acceptedPrivacyPolicy;
+
+    const handleCreateAccount = async () => {
+        const result = await signUp(
+            email,
+            password,
+            fullName,
+            university
+        );
+
+        if (result.error) {
+            console.error(result.error);
+            return;
+        }
+
+        const user = result.data.user;
+
+        if (!user) {
+            console.error("User was not created.");
+            return;
+        }
+
+        console.log("User and profile created successfully.");
+    };
     return ( 
         
         <section className="flex items-center justify-center bg-white px-8 py-12">
@@ -167,7 +205,12 @@ const SignupStep2Form = () => {
                         type="checkbox"
                         className="mt-1 accent-primary"
                         checked={acceptedTerms}
-                        onChange={(e) => setAcceptedTerms(e.target.checked)}
+                        onChange={(e) => {
+                            const accepted = e.target.checked;
+
+                            setAcceptedTerms(accepted);
+                            setAcceptedPrivacyPolicy(accepted);
+                        }}
                     />
 
                     <span className="text-[0.95rem] leading-7">
@@ -197,6 +240,7 @@ const SignupStep2Form = () => {
                     </Link>
 
                     <button
+                        onClick={handleCreateAccount}
                         disabled={!canCreateAccount}
                         className={`flex-1 h-14 rounded-full font-semibold transition ${
                             canCreateAccount

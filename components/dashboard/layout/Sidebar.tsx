@@ -1,5 +1,6 @@
 "use client";
 
+import { signOut } from "@/actions/auth";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -54,9 +55,25 @@ const sidebarLinks: SidebarLink[] = [
         title: "Settings",
     },
 ];
-
-const Sidebar = () => {
+type SidebarProps = {
+    fullName: string;
+    university: string;
+    initials: string;
+};
+const Sidebar = ({ fullName, university, initials }: SidebarProps) => {
     const pathname = usePathname();
+
+    const handleSignOut = async () => {
+        const result = await signOut();
+
+        if (result.error) {
+            console.error(result.error);
+            return;
+        }
+
+        window.location.href = "/login";
+    };
+
     return (
         <aside className="w-60 h-screen border-r border-border flex flex-col bg-white">
             <div className="px-6 border-b border-border pt-3">
@@ -78,11 +95,13 @@ const Sidebar = () => {
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-text-secondary transition hover:bg-gray-50 hover:text-text"
-                                ${item.href === "/dashboard"
-                                    ? "bg-red-50 text-primary!"
-                                    : "text-primary "
-                                }`}
+                                className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition hover:bg-gray-50
+                                ${
+                                    pathname === item.href
+                                        ? "bg-red-50 text-primary!"
+                                        : "text-text-secondary"
+                                }
+                            `}
                             >
                                 <Icon size={17} />
                                 <span>{item.title}</span>
@@ -92,7 +111,7 @@ const Sidebar = () => {
                 </nav>
                 <div className="border-t border-border px-4 pt-4">
                     <p className="px-3  text-sm text-text-secondary text-[0.6rem] font-semibold mb-2">QUICK LINKS</p>
-                    <Link href={'/app/dashboard/downloads'} className="flex items-center gap-3 rounded-xl px-3 py-2 font-semibold text-sm text-text-secondary transition hover:bg-gray-50 hover:text-text mb-2">
+                    <Link href="/dashboard/downloads" className="flex items-center gap-3 rounded-xl px-3 py-2 font-semibold text-sm text-text-secondary transition hover:bg-gray-50 hover:text-text mb-2">
                         <div>
                             <Download size={17}/>
                         </div>
@@ -100,7 +119,7 @@ const Sidebar = () => {
                             Downloads
                         </span>
                     </Link>
-                    <Link href={'/app/dashboard/downloads'} className="flex items-center gap-3 rounded-xl px-3 py-2 font-semibold text-sm text-text-secondary transition hover:bg-gray-50 hover:text-text mb-2">
+                    <Link href="/dashboard/downloads" className="flex items-center gap-3 rounded-xl px-3 py-2 font-semibold text-sm text-text-secondary transition hover:bg-gray-50 hover:text-text mb-2">
                         <div>
                             <History  size={17}/>
                         </div>
@@ -114,21 +133,24 @@ const Sidebar = () => {
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="h-11 w-11 rounded-full bg-primary text-white flex items-center justify-center font-semibold">
-                            TM
+                            {initials}
                         </div>
                         <div>
                             <p className="font-semibold text-sm">
-                                Thato Makhusha
+                                {fullName}
                             </p>
 
                             <p className="text-xs text-text-secondary">
-                                Law Student
+                                {university}
                             </p>
                         </div>
                         <div>
-                            <Link href={'/app/(marketing)/page.tsx'} className="font-semibold text-sm text-text-secondary hover:text-text transition">
+                            <button
+                                onClick={handleSignOut}
+                                className="font-semibold text-sm text-text-secondary hover:text-text transition"
+                            >
                                 <LogOut size={17} />
-                            </Link>
+                            </button>
                             
                         </div>
                     </div>
